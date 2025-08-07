@@ -1,11 +1,16 @@
-function updateClock() {
-  const now = new Date();
-  const hours = String(now.getHours()).padStart(2, "0");
-  const minutes = String(now.getMinutes()).padStart(2, "0");
-  const seconds = String(now.getSeconds()).padStart(2, "0");
-
-  document.getElementById("clock").textContent = `${hours}:${minutes}:${seconds}`;
+body {
+  margin: 0;
+  padding: 0;
+  background: #000; /* чорний фон */
+  color: #fff; /* білий текст */
+  font-family: 'Montserrat', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
 }
 
-setInterval(updateClock, 1000);
-updateClock();
+#clock {
+  font-size: 30vh; /* 30% висоти екрана */
+  text-align: center;
+}

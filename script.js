@@ -1,20 +1,12 @@
-body {
-  margin: 0;
-  padding: 0;
-  background: #111;
-  color: #00ffcc;
-  font-family: "Courier New", monospace;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 100vh;
+function updateClock() {
+  const now = new Date();
+  const utcHours = String(now.getUTCHours()).padStart(2, '0');
+  const utcMinutes = String(now.getUTCMinutes()).padStart(2, '0');
+  const utcSeconds = String(now.getUTCSeconds()).padStart(2, '0');
+
+  const utcTime = `${utcHours}:${utcMinutes}:${utcSeconds}`;
+  document.getElementById('clock').textContent = utcTime;
 }
 
-.clock-container {
-  text-align: center;
-}
-
-#clock {
-  font-size: 5em;
-  letter-spacing: 0.1em;
-}
+setInterval(updateClock, 1000);
+updateClock(); // одразу показує поточний час UTC
